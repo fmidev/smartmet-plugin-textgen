@@ -189,12 +189,12 @@ void add_place_area(const Spine::Location& loc,
   {
     auto geoname = loc.name;
     Engine::Gis::normalize_string(geoname);
+    // The radius is in the area id, which is a part of the forecast cache key
+    const double radius = (loc.radius && loc.radius >= 5.0) ? loc.radius : 0.0;
     weatherAreaVector.emplace_back(
-        geoname + "_" + Fmi::to_string(loc.longitude) + "_" + Fmi::to_string(loc.latitude) +
-            "_place2",
-        TextGen::WeatherArea(NFmiPoint(loc.longitude, loc.latitude),
-                             geoname,
-                             (loc.radius && loc.radius >= 5.0) ? loc.radius : 0.0));
+        geoname + "_" + Fmi::to_string(loc.longitude) + "_" + Fmi::to_string(loc.latitude) + "_" +
+            Fmi::to_string(radius) + "_place2",
+        TextGen::WeatherArea(NFmiPoint(loc.longitude, loc.latitude), geoname, radius));
   }
 }
 
@@ -259,11 +259,10 @@ bool add_wkt_area(const Spine::Location& loc,
           loc.name.substr(loc.name.find('(') + 1, coordinate_string_len);
       double lon = Fmi::stod(coordinates.substr(0, coordinates.find(' ')));
       double lat = Fmi::stod(coordinates.substr(coordinates.find(' ') + 1));
+      const double radius = (loc.radius && loc.radius >= 5.0) ? loc.radius : 0.0;
       weatherAreaVector.emplace_back(
-          wktId + "_wkt1",
-          TextGen::WeatherArea(NFmiPoint(lon, lat),
-                               wktName,
-                               (loc.radius && loc.radius >= 5.0) ? loc.radius : 0.0));
+          wktId + "_" + Fmi::to_string(radius) + "_wkt1",
+          TextGen::WeatherArea(NFmiPoint(lon, lat), wktName, radius));
       break;
     }
     case Spine::Location::LocationType::Area:

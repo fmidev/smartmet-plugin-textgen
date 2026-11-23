@@ -1,0 +1,1 @@
+GET /textgen?formatter=plainlines&product=iltaan_asti&forecasttime=200808060800&lonlat=24.9616,60.2042:10 HTTP/1.0
