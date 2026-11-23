@@ -1,0 +1,1 @@
+GET /textgen?formatter=plainlines&product=marine&forecasttime=200808070900&wkt=POLYGON%28%2822.0+63.5%2C22.0+65.9%2C25.5+65.9%2C25.5+63.5%2C22.0+63.5%29%29+as+B1&wkt=POLYGON%28%2819.3+60.6%2C19.3+63.3%2C21.6+63.3%2C21.6+60.6%2C19.3+60.6%29%29+as+B3 HTTP/1.0

@@ -233,6 +233,9 @@ bool add_wkt_area(const Spine::Location& loc,
   Spine::LocationPtr wktLocation = wktGeometries.getLocation(loc.name);
   Spine::Location::LocationType wktType = wktLocation->type;
   //        TextGen::WeatherArea wktWeatherArea(NFmiPoint(0.0, 0.0));
+  // The area id is a part of the forecast cache key: it must contain the geometry and not
+  // only the alias, which different areas may share
+  const std::string wktId = loc.name;
   std::string wktName = loc.name;
   size_t wktNamePos = wktName.find(" as ");
   if (wktNamePos != std::string::npos)
@@ -257,7 +260,7 @@ bool add_wkt_area(const Spine::Location& loc,
       double lon = Fmi::stod(coordinates.substr(0, coordinates.find(' ')));
       double lat = Fmi::stod(coordinates.substr(coordinates.find(' ') + 1));
       weatherAreaVector.emplace_back(
-          wktName + "_wkt1",
+          wktId + "_wkt1",
           TextGen::WeatherArea(NFmiPoint(lon, lat),
                                wktName,
                                (loc.radius && loc.radius >= 5.0) ? loc.radius : 0.0));
@@ -267,7 +270,7 @@ bool add_wkt_area(const Spine::Location& loc,
     case Spine::Location::LocationType::Path:
     {
       weatherAreaVector.emplace_back(
-          wktName + "_wkt2",
+          wktId + "_wkt2",
           TextGen::WeatherArea(wktGeometries.getSvgPath(loc.name), wktName));
       break;
     }
@@ -661,10 +664,6 @@ std::string Plugin::query(const SmartMet::Spine::Reactor& /*theReactor*/,
                     : TextGen::TextGenerator());
 
     std::string forecast_text;
-
-    auto wktParam = queryParameters.find("wkt");
-    if (wktParam != queryParameters.end())
-      modified_params += (";" + wktParam->second);
 
     for (const auto& item : weatherAreaVector)
     {
