@@ -445,7 +445,7 @@ std::string get_setting_string(const std::string& key,
 #ifdef MYDEBUG
         std::cout << key << " -> replacing " << default_value << " with " << p.second << '\n';
 #endif
-        if (modified_params.empty())
+        if (!modified_params.empty())
           modified_params += ";";
         modified_params += (key + "=" + p.second);
       }

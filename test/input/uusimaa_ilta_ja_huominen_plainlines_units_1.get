@@ -1,0 +1,1 @@
+GET /textgen?formatter=plainlines&area=Uusimaa&product=ilta_ja_huominen&forecasttime=200808061400&celsius=SI&meterspersecond=SI HTTP/1.0

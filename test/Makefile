@@ -18,7 +18,9 @@ else
 GEONAMES_HOST_EDIT := cat
 endif
 
-TESTER_PARAM := --handler=/textgen --reactor-config=cnf/reactor.conf -e output/
+# One thread: the tests are run in the order of their names. The tests of the forecast
+# text cache need it: a test must not get the text cached by the test before it.
+TESTER_PARAM := --handler=/textgen --reactor-config=cnf/reactor.conf -e output/ --num-threads 1
 
 test:	$(TEST_PREPARE_TARGETS)
 	@rm -f failures/*
