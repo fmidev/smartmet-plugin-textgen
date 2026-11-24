@@ -12,6 +12,7 @@
 #include <engines/geonames/WktGeometry.h>
 #include <engines/gis/Engine.h>
 #include <engines/gis/Normalize.h>
+#include <macgyver/Cancellation.h>
 #include <macgyver/DateTime.h>
 #include <macgyver/Exception.h>
 #include <macgyver/StringConversion.h>
@@ -71,6 +72,19 @@ namespace Textgen
 namespace
 {
 SmartMet::Spine::MutexType gDictionaryMutex;
+
+// Releases the text generator settings of the thread when the request ends, also when the
+// request is cancelled
+class SettingsReleaser
+{
+ public:
+  SettingsReleaser() = default;
+  ~SettingsReleaser() { Settings::release(); }
+  SettingsReleaser(const SettingsReleaser& other) = delete;
+  SettingsReleaser(SettingsReleaser&& other) = delete;
+  SettingsReleaser& operator=(const SettingsReleaser& other) = delete;
+  SettingsReleaser& operator=(SettingsReleaser&& other) = delete;
+};
 
 std::string mmap_string(const SmartMet::Spine::HTTP::ParamMap& mmap,
                         const std::string& key,
@@ -654,6 +668,9 @@ std::string Plugin::query(const SmartMet::Spine::Reactor& /*theReactor*/,
 
     for (const auto& item : weatherAreaVector)
     {
+      // The text of each area is generated separately
+      Fmi::check_cancelled();
+
       const auto& area = item.second;
       const auto& area_id = item.first;
       std::string forecast_text_area;
@@ -687,6 +704,9 @@ std::string Plugin::query(const SmartMet::Spine::Reactor& /*theReactor*/,
         generator.time(forecasttime);
 
         const TextGen::Document document = generator.generate(area);
+
+        // Do not hold the global dictionary lock for a cancelled request
+        Fmi::check_cancelled();
 
         {
           SmartMet::Spine::WriteLock lock(gDictionaryMutex);
@@ -727,6 +747,9 @@ void Plugin::requestHandler(SmartMet::Spine::Reactor& theReactor,
 
   try
   {
+    // delete textgen settings of current thread when done
+    SettingsReleaser settings_releaser;
+
     const bool isdebug = SmartMet::Spine::optional_bool(theRequest.getParameter("debug"), false);
     const bool print_log = Spine::optional_bool(theRequest.getParameter("printlog"), false);
 
@@ -774,6 +797,7 @@ void Plugin::requestHandler(SmartMet::Spine::Reactor& theReactor,
     }
     catch (...)
     {
+      Fmi::rethrow_if_cancelled();
       Fmi::Exception exception(BCP, "Operation failed!", nullptr);
       handle_exception(theRequest,
                        theResponse,
@@ -785,9 +809,6 @@ void Plugin::requestHandler(SmartMet::Spine::Reactor& theReactor,
 
     if (print_log)
       std::cout << MessageLogger::str() << '\n';
-
-    // delete textgen settings of current thread
-    Settings::release();
   }
   catch (...)
   {

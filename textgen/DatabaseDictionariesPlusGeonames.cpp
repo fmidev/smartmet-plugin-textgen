@@ -43,6 +43,7 @@
 #include "DatabaseDictionariesPlusGeonames.h"
 #include <boost/algorithm/string.hpp>
 #include <engines/geonames/Engine.h>
+#include <macgyver/Cancellation.h>
 #include <macgyver/Exception.h>
 #include <spine/Location.h>
 
@@ -115,6 +116,7 @@ bool DatabaseDictionariesPlusGeonames::geocontains(const std::string& theKey) co
   }
   catch (...)
   {
+    Fmi::rethrow_if_cancelled();
     return false;
   }
 }
@@ -138,6 +140,7 @@ bool DatabaseDictionariesPlusGeonames::geocontains(const double& theLongitude,
   }
   catch (...)
   {
+    Fmi::rethrow_if_cancelled();
     return false;
   }
 }
@@ -151,6 +154,7 @@ std::string DatabaseDictionariesPlusGeonames::geofind(const std::string& theKey)
   }
   catch (...)
   {
+    Fmi::rethrow_if_cancelled();
     return itsImpl->itsEmptyString;
   }
 }
@@ -171,6 +175,7 @@ std::string DatabaseDictionariesPlusGeonames::geofind(double theLongitude,
   }
   catch (...)
   {
+    Fmi::rethrow_if_cancelled();
     return itsImpl->itsEmptyString;
   }
 }
