@@ -984,7 +984,9 @@ void ProductConfig::readAreaConfig()
       continue;
 
     boost::algorithm::replace_all(config_key, ".", "::");
-    boost::algorithm::replace_all(config_key, "area", "qdtext");
+    // Replace only the section name, area names may contain "area" too
+    if (boost::algorithm::starts_with(config_key, "area::"))
+      config_key.replace(0, 4, "qdtext");
     if (config_key.compare(0, 18, "qdtext::timezone::") == 0)
       area_timezones.insert(std::make_pair(config_key, config_value));
     else
