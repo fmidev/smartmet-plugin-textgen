@@ -39,6 +39,7 @@
 #include "FileDictionaryPlusGeonames.h"
 #include <boost/algorithm/string.hpp>
 #include <engines/geonames/Engine.h>
+#include <macgyver/Cancellation.h>
 #include <macgyver/Exception.h>
 #include <spine/Location.h>
 #include <atomic>
@@ -109,6 +110,7 @@ bool FileDictionaryPlusGeonames::geocontains(const std::string& theKey) const
   }
   catch (...)
   {
+    Fmi::rethrow_if_cancelled();
     return false;
   }
 }
@@ -132,6 +134,7 @@ bool FileDictionaryPlusGeonames::geocontains(const double& theLongitude,
   }
   catch (...)
   {
+    Fmi::rethrow_if_cancelled();
     return false;
   }
 }
@@ -145,6 +148,7 @@ std::string FileDictionaryPlusGeonames::geofind(const std::string& theKey) const
   }
   catch (...)
   {
+    Fmi::rethrow_if_cancelled();
     return itsImpl->itsEmptyString;
   }
 }
@@ -165,6 +169,7 @@ std::string FileDictionaryPlusGeonames::geofind(double theLongitude,
   }
   catch (...)
   {
+    Fmi::rethrow_if_cancelled();
     return itsImpl->itsEmptyString;
   }
 }

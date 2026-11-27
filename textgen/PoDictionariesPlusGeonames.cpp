@@ -8,6 +8,7 @@
 #include "PoDictionariesPlusGeonames.h"
 #include <boost/algorithm/string.hpp>
 #include <engines/geonames/Engine.h>
+#include <macgyver/Cancellation.h>
 #include <macgyver/Exception.h>
 #include <spine/Location.h>
 
@@ -63,6 +64,7 @@ bool PoDictionariesPlusGeonames::geocontains(const std::string& theKey) const
   }
   catch (...)
   {
+    Fmi::rethrow_if_cancelled();
     return false;
   }
 }
@@ -86,6 +88,7 @@ bool PoDictionariesPlusGeonames::geocontains(const double& theLongitude,
   }
   catch (...)
   {
+    Fmi::rethrow_if_cancelled();
     return false;
   }
 }
@@ -99,6 +102,7 @@ std::string PoDictionariesPlusGeonames::geofind(const std::string& theKey) const
   }
   catch (...)
   {
+    Fmi::rethrow_if_cancelled();
     return itsImpl->itsEmptyString;
   }
 }
@@ -119,6 +123,7 @@ std::string PoDictionariesPlusGeonames::geofind(double theLongitude,
   }
   catch (...)
   {
+    Fmi::rethrow_if_cancelled();
     return itsImpl->itsEmptyString;
   }
 }
