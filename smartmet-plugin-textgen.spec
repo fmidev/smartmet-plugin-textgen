@@ -2,8 +2,8 @@
 %define SPECNAME smartmet-plugin-%{DIRNAME}
 Summary: SmartMet TextGen plugin
 Name: %{SPECNAME}
-Version: 26.12.3
-Release: 2%{?dist}.fmi
+Version: 26.12.4
+Release: 1%{?dist}.fmi
 License: FMI
 Group: SmartMet/Plugins
 URL: https://github.com/fmidev/smartmet-plugin-textgen
@@ -82,8 +82,14 @@ rm -rf $RPM_BUILD_ROOT
 %files
 %defattr(0775,root,root,0775)
 %{_datadir}/smartmet/plugins/%{DIRNAME}.so
+%defattr(0644,root,root,0755)
+%dir %{_datadir}/smartmet/config-schema
+%{_datadir}/smartmet/config-schema/plugins.textgen.json
 
 %changelog
+* Fri Dec 04 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.4-1.fmi
+- Added a schema of the configuration settings, installed as /usr/share/smartmet/config-schema/plugins.textgen.json
+
 * Thu Dec 3 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.3-2.fmi
 - The forecast cache key includes the geometry of bbox and wkt areas, the radius of a point and a proper separator of overridden settings
 - Rename only the section name of area configuration keys
