@@ -21,7 +21,6 @@ namespace Textgen
 class DatabaseDictionariesPlusGeonames : public TextGen::DatabaseDictionaries
 {
  public:
-  ~DatabaseDictionariesPlusGeonames() override = default;
   DatabaseDictionariesPlusGeonames(const std::string& theDatabaseId);
 #ifdef NO_COMPILER_OPTIMIZE
   DatabaseDictionariesPlusGeonames(const DatabaseDictionariesPlusGeonames& theDict);

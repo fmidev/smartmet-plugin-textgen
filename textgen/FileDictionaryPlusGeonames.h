@@ -20,7 +20,6 @@ namespace Textgen
 class FileDictionaryPlusGeonames : public TextGen::FileDictionary
 {
  public:
-  ~FileDictionaryPlusGeonames() override = default;
   FileDictionaryPlusGeonames();
 #ifdef NO_COMPILER_OPTIMIZE
   FileDictionaryPlusGeonames(const FileDictionaryPlusGeonames& theDict);

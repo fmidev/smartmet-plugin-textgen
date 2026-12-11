@@ -21,7 +21,6 @@ namespace Textgen
 class PoDictionariesPlusGeonames : public TextGen::PoDictionaries
 {
  public:
-  ~PoDictionariesPlusGeonames() override = default;
   PoDictionariesPlusGeonames();
 
   void geoinit(void* theGeoengine) override;

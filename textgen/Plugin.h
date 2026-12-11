@@ -41,7 +41,6 @@ class Plugin : public SmartMetPlugin
  public:
   Plugin() = delete;
   Plugin(SmartMet::Spine::Reactor* theReactor, const char* theConfig);
-  ~Plugin() override = default;
   Plugin& operator=(const Plugin& other) = delete;
   Plugin(const Plugin&) = delete;
 
